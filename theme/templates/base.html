@@ -1,0 +1,209 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Conty Contacts{% endblock %}</title>
+  {% tailwind_css %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Global styling for all Django form fields -->
+  <style>
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;              
+      border-radius: 0.5rem;                
+      border: 1px solid #1f2937;            
+      background-color: #020617;            
+      color: #e5e7eb;                       
+      font-size: 0.875rem;                  
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;                       
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #6366f1;                
+      box-shadow: 0 0 0 1px #6366f1;
+    }
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <!-- Overlay for mobile sidebar -->
+  <div id="sidebar-overlay"
+       class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+  <div class="min-h-screen flex bg-slate-950">
+    <!-- Sidebar -->
+    <aside id="sidebar"
+           class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 border-r border-slate-900 text-slate-100 flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200 ease-out">
+      <div class="px-4 py-4 border-b border-slate-900 flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-linear-to-br from-indigo-500 via-sky-400 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/40">
+          <span class="text-xs font-bold tracking-tight text-slate-950">c</span>
+        </div>
+        <div class="text-lg font-semibold tracking-tight">conty</div>
+      </div>
+
+      <nav class="flex-1 px-2 py-4 space-y-1 text-sm">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}"
+             class="block px-3 py-2 rounded hover:bg-slate-900/80 text-slate-200">
+            Profile
+          </a>
+          <a href="{% url 'contacts:list' %}"
+             class="block px-3 py-2 rounded bg-indigo-500 text-slate-950 font-medium hover:bg-indigo-400">
+            Total contacts
+          </a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}"
+             class="block px-3 py-2 rounded hover:bg-slate-900/80 text-slate-200">
+            Login
+          </a>
+          <a href="{% url 'accounts:signup' %}"
+             class="block px-3 py-2 rounded hover:bg-slate-900/80 text-slate-200">
+            Sign up
+          </a>
+        {% endif %}
+      </nav>
+
+      {% if user.is_authenticated %}
+        <div class="px-4 py-4 border-t border-slate-900">
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="w-full text-left text-sm text-slate-400 hover:text-slate-50">
+              Log out
+            </button>
+          </form>
+        </div>
+      {% endif %}
+    </aside>
+
+    <!-- Main area -->
+    <div class="flex-1 flex flex-col md:ml-0">
+      <!-- Top bar -->
+      <header class="h-16 bg-slate-950/90 border-b border-slate-900 flex items-center justify-between px-4 sm:px-6 backdrop-blur z-20">
+        <div class="flex items-center gap-3">
+          <!-- Mobile sidebar toggle -->
+          <button id="nav-toggle"
+                  type="button"
+                  class="md:hidden p-2 rounded-full border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-500 transition"
+                  aria-label="Toggle navigation">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="h-5 w-5"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Header title -->
+          <div class="text-base sm:text-lg font-semibold text-slate-50">
+            {% block header_title %}Total contacts{% endblock %}
+          </div>
+        </div>
+
+        {% if user.is_authenticated %}
+          <div class="flex items-center gap-3 text-sm text-slate-200">
+            {% if user.profile.avatar %}
+              <img src="{{ user.profile.avatar.url }}"
+                   alt="avatar"
+                   class="w-8 h-8 rounded-full object-cover border border-slate-700">
+            {% endif %}
+            <div class="text-right leading-tight">
+              <div class="font-medium">
+                {{ user.profile.full_name|default:user.username }}
+              </div>
+              <div class="text-[0.7rem] text-slate-400">
+                {{ user.profile.job_title|default:"User" }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </header>
+
+      <main class="flex-1 px-4 sm:px-6 py-6 bg-linear-to-b from-slate-950 via-slate-950 to-slate-900">
+        <div class="max-w-6xl mx-auto">
+          {% if messages %}
+            <div class="mb-4 space-y-2">
+              {% for message in messages %}
+                <div class="text-sm rounded px-3 py-2 border
+                            {% if message.tags == 'error' %}
+                              bg-red-900/60 text-red-100 border-red-500/70
+                            {% elif message.tags == 'success' %}
+                              bg-emerald-900/60 text-emerald-100 border-emerald-500/70
+                            {% else %}
+                              bg-slate-800/80 text-slate-100 border-slate-600/80
+                            {% endif %}">
+                  {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+
+  {% block extra_body %}{% endblock %}
+
+  <!-- Sidebar toggle script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("nav-toggle");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+
+      function openSidebar() {
+        if (!sidebar) return;
+        sidebar.classList.remove("-translate-x-full");
+        if (overlay) overlay.classList.remove("hidden");
+      }
+
+      function closeSidebar() {
+        if (!sidebar) return;
+        sidebar.classList.add("-translate-x-full");
+        if (overlay) overlay.classList.add("hidden");
+      }
+
+      toggle?.addEventListener("click", () => {
+        if (sidebar.classList.contains("-translate-x-full")) {
+          openSidebar();
+        } else {
+          closeSidebar();
+        }
+      });
+
+      overlay?.addEventListener("click", () => {
+        closeSidebar();
+      });
+
+      // Ensure sidebar is visible on desktop resize
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) {
+          if (sidebar) sidebar.classList.remove("-translate-x-full");
+          if (overlay) overlay.classList.add("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

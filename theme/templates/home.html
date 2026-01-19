@@ -1,0 +1,298 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Conty Modern Contact Manager</title>
+  {% tailwind_css %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- GSAP (CDN) – no integrity so it won't be blocked -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-screen flex flex-col antialiased">
+
+  <!-- NAVBAR -->
+  <header class="w-full">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-4">
+      <div class="flex items-center gap-2">
+        <span class="text-lg sm:text-[30px] font-bold tracking-tight">Conty.</span>
+      </div>
+
+      <nav class="flex items-center gap-3 text-sm">
+        <a href="{% url 'accounts:login' %}"
+           class="px-3.5 py-1.5 rounded-full border border-slate-700/70 text-slate-200 hover:bg-slate-900 hover:border-slate-500 transition">
+          Log in
+        </a>
+        <a href="{% url 'accounts:signup' %}"
+           class="px-4.5 py-1.5 rounded-full bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-medium shadow-lg shadow-indigo-500/40 transition">
+          Create account
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="flex-1">
+    <section class="relative overflow-hidden">
+      <!-- Background glow -->
+      <div class="pointer-events-none absolute -top-32 -right-40 w-96 h-96 bg-indigo-500/30 blur-3xl rounded-full"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-40 w-96 h-96 bg-emerald-500/20 blur-3xl rounded-full"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
+        <!-- Left: text -->
+        <div class="lg:w-1/2 hero-left text-center lg:text-left">
+          <p class="text-xs sm:text-[0.7rem] uppercase tracking-[0.35em] text-indigo-300/80 mb-4 hero-kicker">
+            CONTACTS, REIMAGINED
+          </p>
+          <h1 class="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight mb-4 leading-tight">
+            Keep every relationship
+            <span class="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300">
+              in orbit.
+            </span>
+          </h1>
+          <p class="hero-subtitle text-sm sm:text-base md:text-lg text-slate-200 max-w-xl mx-auto lg:mx-0 mb-8">
+            conty is a focused contact manager for people who care about details.
+            Clean UI, fast search, CSV import &amp; export, and secure authentication with JWT &amp; sessions.
+          </p>
+
+          <div class="hero-cta flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="{% url 'accounts:signup' %}"
+               class="inline-flex items-center justify-center px-6 sm:px-7 py-2.5 rounded-full bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/40 transition">
+              Start managing your contacts
+            </a>
+            <p class="text-xs sm:text-[0.8rem] text-slate-400 max-w-xs mx-auto lg:mx-0">
+              No credit card. Just sign up and start organizing your network.
+            </p>
+          </div>
+
+          <div class="hidden sm:flex items-center justify-center lg:justify-start gap-6 text-xs sm:text-[0.8rem] text-slate-300 hero-metrics">
+            <div>
+              <div class="text-indigo-300 font-semibold text-sm">10k+</div>
+              <div class="text-slate-400">contacts tracked</div>
+            </div>
+            <div>
+              <div class="text-emerald-300 font-semibold text-sm">&lt; 150ms</div>
+              <div class="text-slate-400">search latency</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-semibold text-sm">100%</div>
+              <div class="text-slate-400">open‑source ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: animated cards / images -->
+        <div class="lg:w-1/2 flex justify-center hero-right">
+          <div class="relative w-full max-w-md">
+            <!-- Background card -->
+            <div class="hero-card hero-card-back absolute inset-0 translate-x-8 -translate-y-6 scale-95
+                        rounded-3xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-xl">
+            </div>
+
+            <!-- Main card -->
+            <div class="hero-card relative rounded-3xl bg-slate-900/90 border border-slate-700/80 backdrop-blur-xl overflow-hidden shadow-2xl shadow-slate-900/60">
+              <div class="px-5 pt-4 pb-3 border-b border-slate-800/80 flex items-center justify-between">
+                <div class="text-xs uppercase tracking-[0.2em] text-slate-400">
+                  Total contacts
+                </div>
+                <div class="flex items-center gap-2 text-[11px] text-slate-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 shadow shadow-emerald-400/60"></span>
+                  Live
+                </div>
+              </div>
+
+              <div class="p-4 space-y-3">
+                <!-- Faux search bar -->
+                <div class="flex items-center gap-2 bg-slate-900/80 border border-slate-700/80 rounded-full px-3 py-1.5 text-xs text-slate-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                  </svg>
+                  <span>Search by email or name…</span>
+                </div>
+
+                <!-- Avatars row (Unsplash) -->
+                <div class="flex -space-x-3 pt-1">
+                  <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                       alt="" class="w-8 h-8 rounded-full border border-slate-900 object-cover">
+                  <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                       alt="" class="w-8 h-8 rounded-full border border-slate-900 object-cover">
+                  <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&amp;fit=crop&amp;w=200&amp;q=80"
+                       alt="" class="w-8 h-8 rounded-full border border-slate-900 object-cover">
+                  <div class="w-8 h-8 rounded-full border border-dashed border-slate-600 flex items-center justify-center text-[10px] text-slate-400 bg-slate-900/80">
+                    +12
+                  </div>
+                </div>
+
+                <!-- Mini table rows (static) -->
+                <div class="mt-2 space-y-1.5 text-[11px]">
+                  <div class="hero-row flex items-center justify-between bg-slate-900/80 border border-slate-800/80 rounded-xl px-3 py-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-[10px] text-slate-200">
+                        G
+                      </div>
+                      <div>
+                        <div class="font-medium text-slate-100 truncate max-w-[120px]">guyasong</div>
+                        <div class="text-[10px] text-slate-400 truncate max-w-[140px]">guyasong1@gmail.com</div>
+                      </div>
+                    </div>
+                    <div class="text-[10px] text-slate-400">
+                      US
+                    </div>
+                  </div>
+
+                  <div class="hero-row flex items-center justify-between bg-slate-900/80 border border-slate-800/80 rounded-xl px-3 py-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-[10px] text-slate-200">
+                        P
+                      </div>
+                      <div>
+                        <div class="font-medium text-slate-100 truncate max-w-[120px]">Patience Eposi</div>
+                        <div class="text-[10px] text-slate-400 truncate max-w-[140px]">patienceeposi@gmail.com</div>
+                      </div>
+                    </div>
+                    <div class="text-[10px] text-slate-400">
+                      CM
+                    </div>
+                  </div>
+
+                  <div class="hero-row flex items-center justify-between bg-slate-900/80 border border-slate-800/80 rounded-xl px-3 py-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-[10px] text-slate-200">
+                        N
+                      </div>
+                      <div>
+                        <div class="font-medium text-slate-100 truncate max-w-[120px]">Njabe Diane</div>
+                        <div class="text-[10px] text-slate-400 truncate max-w-[140px]">njabediane@gmail.com</div>
+                      </div>
+                    </div>
+                    <div class="text-[10px] text-slate-400">
+                      IND
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating image card (Unsplash) -->
+            <div class="hero-card hero-photo absolute -right-10 -bottom-8 w-40 sm:w-44 rounded-2xl overflow-hidden border border-slate-700/80 shadow-xl shadow-slate-900/70 bg-slate-900/90 backdrop-blur">
+              <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                   alt="Team working"
+                   class="w-full h-24 object-cover">
+              <div class="p-2.5 text-[11px] space-y-0.5">
+                <div class="font-semibold text-slate-50">Stay in sync</div>
+                <div class="text-slate-400">Import CSVs, export snapshots, and never lose context again.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="py-12 border-t border-slate-800/80 bg-gradient-to-b from-slate-950 to-slate-900">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid gap-6 md:grid-cols-3 features-grid">
+          <div class="feature-item bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center mb-3">
+              <span class="text-indigo-300 text-lg">⚡</span>
+            </div>
+            <h3 class="text-sm md:text-base font-semibold mb-2">Blazing‑fast search</h3>
+            <p class="text-xs md:text-sm text-slate-200">
+              Filter by name, email, phone, or country in milliseconds with a clean, focused results view.
+            </p>
+          </div>
+
+          <div class="feature-item bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center mb-3">
+              <span class="text-emerald-300 text-lg">🔐</span>
+            </div>
+            <h3 class="text-sm md:text-base font-semibold mb-2">Secure by default</h3>
+            <p class="text-xs md:text-sm text-slate-200">
+              Session auth + JWT tokens, per‑user data isolation, and safe CSV import pipelines.
+            </p>
+          </div>
+
+          <div class="feature-item bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center mb-3">
+              <span class="text-sky-300 text-lg">🌍</span>
+            </div>
+            <h3 class="text-sm md:text-base font-semibold mb-2">Ready to ship</h3>
+            <p class="text-xs md:text-sm text-slate-200">
+              Clean Django architecture, Tailwind UI, and a clear path to production hosting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-[15px] text-slate-500 bg-slate-950 border-t border-slate-800/80">
+    Built by <a class="underline" href="https://guyasong.me">Guy Asong</a> Built with Django, Tailwind, and GSAP. 
+  </footer>
+
+  <!-- GSAP animation script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 0.9 } });
+
+      tl.from(".hero-kicker", { y: 20, opacity: 0 })
+        .from(".hero-title", { y: 30, opacity: 0 }, "-=0.6")
+        .from(".hero-subtitle", { y: 25, opacity: 0 }, "-=0.6")
+        .from(".hero-cta", { y: 25, opacity: 0 }, "-=0.7")
+        .from(".hero-metrics > div", { y: 20, opacity: 0, stagger: 0.12 }, "-=0.7");
+
+      gsap.from(".hero-right", {
+        x: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        delay: 0.2
+      });
+
+      gsap.from(".hero-card", {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: "power3.out",
+        delay: 0.3
+      });
+
+      gsap.from(".hero-row", {
+        x: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power2.out",
+        delay: 0.6
+      });
+
+      gsap.to(".hero-photo", {
+        y: -6,
+        rotate: -2,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      gsap.from(".feature-item", {
+        scrollTrigger: {
+          trigger: ".features-grid",
+          start: "top 80%",
+        },
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out"
+      });
+    });
+  </script>
+</body>
+</html>

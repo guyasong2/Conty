@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block header_title %}Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-950/60 flex gap-4">
+  {% if object.avatar %}
+    <img src="{{ object.avatar.url }}"
+         alt="avatar"
+         class="w-20 h-20 rounded-full object-cover border border-slate-700">
+  {% endif %}
+  <div class="flex-1">
+    <h1 class="text-xl sm:text-2xl font-semibold mb-1 text-slate-50">
+      {{ object.full_name|default:request.user.username }}
+    </h1>
+    {% if object.job_title or object.company %}
+      <p class="text-xs sm:text-sm text-slate-300 mb-1">
+        {{ object.job_title }}{% if object.company %}, {{ object.company }}{% endif %}
+      </p>
+    {% endif %}
+    <p class="text-xs sm:text-sm text-slate-400 mb-3">
+      {{ request.user.email }}
+    </p>
+    {% if object.bio %}
+      <p class="text-sm text-slate-200 whitespace-pre-line">{{ object.bio }}</p>
+    {% endif %}
+    <div class="mt-4">
+      <a href="{% url 'accounts:profile_edit' %}"
+         class="inline-flex px-4 py-2 text-sm bg-indigo-500 hover:bg-indigo-400 text-slate-950 rounded-full font-semibold shadow-md shadow-indigo-500/40 transition">
+        Edit profile
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

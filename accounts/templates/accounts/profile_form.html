@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block header_title %}Edit profile{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-950/60">
+  <h1 class="text-xl sm:text-2xl font-semibold mb-2 text-slate-50">Edit profile</h1>
+  <p class="text-xs sm:text-sm text-slate-400 mb-6">
+    Update your details and profile photo. Changes are saved immediately.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">Full name</label>
+      {{ form.full_name }}
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">Job title</label>
+      {{ form.job_title }}
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">Company</label>
+      {{ form.company }}
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">Avatar</label>
+      {{ form.avatar }}
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">Bio</label>
+      {{ form.bio }}
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <a href="{% url 'accounts:profile' %}"
+         class="px-3 py-2 text-xs sm:text-sm border border-slate-700 rounded-full text-slate-200 hover:bg-slate-900 transition">
+        Cancel
+      </a>
+      <button type="submit"
+              class="px-4 py-2 text-xs sm:text-sm bg-indigo-500 hover:bg-indigo-400 text-slate-950 rounded-full font-semibold shadow-md shadow-indigo-500/40 transition">
+        Save changes
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

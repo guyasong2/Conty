@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block header_title %}Import contacts{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-950/60">
+  <h1 class="text-xl font-semibold mb-4 text-slate-50">Import contacts</h1>
+
+  <p class="text-sm text-slate-300 mb-4">
+    Upload a CSV file with columns:
+    <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-700 text-slate-200">name</code>,
+    <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-700 text-slate-200">email</code>,
+    <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-700 text-slate-200">phone</code>,
+    <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-700 text-slate-200">country</code>,
+    <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-700 text-slate-200">notes</code>.
+  </p>
+
+  {% if form.non_field_errors %}
+    <div class="mb-4 text-sm text-red-300 bg-red-900/40 border border-red-700/70 rounded px-3 py-2">
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" novalidate class="space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">CSV file</label>
+      {{ form.file }}
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <a href="{% url 'contacts:list' %}"
+         class="px-3 py-2 text-xs sm:text-sm border border-slate-700 rounded-full text-slate-200 hover:bg-slate-900 transition">
+        Cancel
+      </a>
+      <button type="submit"
+              class="px-4 py-2 text-xs sm:text-sm bg-indigo-500 hover:bg-indigo-400 rounded-full text-slate-950 font-semibold shadow-md shadow-indigo-500/40 transition">
+        Import
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

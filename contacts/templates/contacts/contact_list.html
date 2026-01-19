@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block header_title %}Total contacts{% endblock %}
+
+{% block content %}
+<div class="bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl shadow-slate-950/60">
+  <!-- Header: title, search, actions -->
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-4 py-4 border-b border-slate-800">
+    <div class="text-sm font-medium text-slate-100">Total contacts</div>
+
+    <form method="get" class="flex items-center gap-2 w-full sm:w-80">
+      <!-- Search input -->
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Search by name, email, phone, country"
+        class="flex-1 text-sm rounded-full px-3 py-1.5 bg-slate-950/80 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500"
+      >
+
+      <!-- Search button with icon -->
+      <button
+        type="submit"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm border border-slate-700 rounded-full bg-slate-900 text-slate-200 hover:bg-slate-800 transition"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="h-4 w-4 text-slate-300"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <span class="hidden sm:inline">Search</span>
+      </button>
+    </form>
+
+    <div class="flex items-center gap-2 text-xs sm:text-sm">
+      <a href="{% url 'contacts:import' %}"
+         class="px-3 py-1.5 border border-slate-700 rounded-full bg-slate-900 text-slate-200 hover:bg-slate-800 transition">
+        Import
+      </a>
+      <a href="{% url 'contacts:export' %}"
+         class="px-3 py-1.5 border border-slate-700 rounded-full bg-slate-900 text-slate-200 hover:bg-slate-800 transition">
+        Export
+      </a>
+      <a href="{% url 'contacts:add' %}"
+         class="px-3 py-1.5 bg-indigo-500 text-slate-950 rounded-full hover:bg-indigo-400 font-semibold shadow-md shadow-indigo-500/40 transition">
+        + Add
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile layout: cards -->
+  <div class="md:hidden divide-y divide-slate-800">
+    {% for contact in contacts %}
+      <div class="px-4 py-3 flex justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold text-slate-50 truncate">
+            <a href="{% url 'contacts:detail' contact.pk %}" class="hover:underline">
+              {{ contact.name }}
+            </a>
+          </div>
+          {% if contact.email %}
+            <div class="text-xs text-slate-300 truncate">{{ contact.email }}</div>
+          {% endif %}
+          <div class="text-xs text-slate-400 mt-1">
+            {% if contact.phone %}{{ contact.phone }}{% endif %}
+            {% if contact.phone and contact.country %} · {% endif %}
+            {% if contact.country %}{{ contact.country }}{% endif %}
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-1 text-xs">
+          <a href="{% url 'contacts:edit' contact.pk %}"
+             class="px-2 py-1 rounded-full border border-slate-700 text-indigo-200 hover:bg-slate-900 transition">
+            Edit
+          </a>
+          <a href="{% url 'contacts:delete' contact.pk %}"
+             class="px-2 py-1 rounded-full border border-red-700 text-red-200 hover:bg-red-900/40 transition">
+            Delete
+          </a>
+        </div>
+      </div>
+    {% empty %}
+      <div class="px-4 py-4 text-center text-slate-400">
+        No contacts yet.
+        <a href="{% url 'contacts:add' %}" class="text-indigo-300 hover:text-indigo-200 underline">Add one</a>.
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Desktop/tablet layout: table -->
+  <div class="hidden md:block overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-950 border-b border-slate-800">
+        <tr>
+          <th class="px-4 py-2 text-left font-medium text-slate-300">Name</th>
+          <th class="px-4 py-2 text-left font-medium text-slate-300">Email</th>
+          <th class="px-4 py-2 text-left font-medium text-slate-300">Phone</th>
+          <th class="px-4 py-2 text-left font-medium text-slate-300">Country</th>
+          <th class="px-4 py-2 text-right font-medium text-slate-300">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contact in contacts %}
+          <tr class="border-b border-slate-800/80 hover:bg-slate-900">
+            <td class="px-4 py-2">
+              <a href="{% url 'contacts:detail' contact.pk %}"
+                 class="text-sm font-medium text-slate-50 hover:underline">
+                {{ contact.name }}
+              </a>
+            </td>
+            <td class="px-4 py-2 text-slate-300">{{ contact.email }}</td>
+            <td class="px-4 py-2 text-slate-300">{{ contact.phone }}</td>
+            <td class="px-4 py-2 text-slate-300">{{ contact.country }}</td>
+            <td class="px-4 py-2 text-right">
+              <a href="{% url 'contacts:edit' contact.pk %}"
+                 class="text-indigo-300 hover:text-indigo-200 hover:underline mr-3">
+                Edit
+              </a>
+              <a href="{% url 'contacts:delete' contact.pk %}"
+                 class="text-red-300 hover:text-red-200 hover:underline">
+                Delete
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td class="px-4 py-4 text-center text-slate-400" colspan="5">
+              No contacts yet.
+              <a href="{% url 'contacts:add' %}" class="text-indigo-300 hover:text-indigo-200 underline">Add one</a>.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

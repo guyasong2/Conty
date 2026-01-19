@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block header_title %}Delete contact{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-950/60">
+  <h1 class="text-xl font-semibold mb-4 text-slate-50">Delete contact</h1>
+
+  <p class="text-sm text-slate-200 mb-4">
+    Are you sure you want to delete
+    <span class="font-semibold text-slate-50">{{ object }}</span>?
+    This action cannot be undone.
+  </p>
+
+  <form method="post" class="flex justify-end gap-2">
+    {% csrf_token %}
+    <a href="{% url 'contacts:detail' object.pk %}"
+       class="px-3 py-2 text-xs sm:text-sm border border-slate-700 rounded-full text-slate-200 hover:bg-slate-900 transition">
+      Cancel
+    </a>
+    <button type="submit"
+            class="px-4 py-2 text-xs sm:text-sm bg-red-600 hover:bg-red-500 rounded-full text-slate-50 font-semibold shadow-md shadow-red-600/50 transition">
+      Yes, delete
+    </button>
+  </form>
+</div>
+{% endblock %}

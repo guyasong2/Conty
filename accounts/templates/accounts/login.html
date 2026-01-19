@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block header_title %}Login{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-950/60">
+  <h1 class="text-xl sm:text-2xl font-semibold mb-2 text-slate-50">Log in to conty</h1>
+  <p class="text-xs sm:text-sm text-slate-400 mb-6">
+    Welcome back. Enter your credentials to access your contacts.
+  </p>
+
+  {% if form.non_field_errors %}
+    <div class="mb-4 text-sm text-red-300 bg-red-900/40 border border-red-700/70 rounded px-3 py-2">
+      {{ form.non_field_errors }}
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate class="space-y-4">
+    {% csrf_token %}
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">
+        Username
+      </label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <p class="mt-1 text-xs text-red-300">{{ form.username.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1 text-slate-200">
+        Password
+      </label>
+      {{ form.password }}
+      {% if form.password.errors %}
+        <p class="mt-1 text-xs text-red-300">{{ form.password.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <button type="submit"
+            class="w-full py-2.5 bg-indigo-500 hover:bg-indigo-400 text-slate-950 rounded-full text-sm font-semibold shadow-lg shadow-indigo-500/50 transition">
+      Log in
+    </button>
+  </form>
+
+  <p class="mt-5 text-xs sm:text-sm text-slate-400 text-center">
+    Don’t have an account?
+    <a href="{% url 'accounts:signup' %}" class="text-indigo-300 hover:text-indigo-200 underline">
+      Create a free account
+    </a>.
+  </p>
+</div>
+{% endblock %}
