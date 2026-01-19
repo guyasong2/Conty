@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtualenv
+venv/
+env/
+
+# Django
+db.sqlite3
+*.sqlite3
+/staticfiles/
+media/
+
+# Node / Tailwind
+node_modules/
+*.log
+
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# VSCode / IDE
+.vscode/
+.idea/
+*.swp
